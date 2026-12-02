@@ -1,0 +1,8 @@
+# 只提交静态页面和数据快照，禁止提交任何凭证/环境文件
+.env
+.env.*
+*.token
+*.key
+*.pem
+*.log
+.DS_Store
