@@ -107,18 +107,30 @@
         }).join('') + '</tbody></table>';
     }
 
-    function load() {
-      return fetch('./data/server.json?t=' + Date.now())
+    // 数据源：优先走同源边缘接口（/api/status，由 _worker.js 代理 GitHub 最新快照）
+    // 边缘接口不可用时退回仓库里的静态副本
+    const DATA_SOURCES = ['/api/status', './data/server.json'];
+
+    function fetchOne(url) {
+      return fetch(url + (url.includes('?') ? '&' : '?') + 't=' + Date.now(), { cache: 'no-store' })
         .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then((d) => { if (!d || !d.server) throw new Error('数据为空'); return d; });
+    }
+
+    function load() {
+      return DATA_SOURCES.reduce(
+        (chain, url) => chain.catch(() => fetchOne(url)),
+        Promise.reject(new Error('start'))
+      )
         .then(render)
         .catch((e) => {
           $('status').innerHTML = '<span class="muted">数据读取失败：' + esc(e.message) + '</span>';
-          $('ranking').innerHTML = '<div class="empty">数据读取失败，请确认 data/server.json 已上传</div>';
+          $('ranking').innerHTML = '<div class="empty">数据读取失败，稍后再试</div>';
         });
     }
 
     load();
-    // 每 60 秒自动刷新（数据由机器人每分钟生成一次）
+    // 每 60 秒自动刷新（数据由机器人定时生成并推送）
     setInterval(load, 60 * 1000);
   </script>
 </body>
