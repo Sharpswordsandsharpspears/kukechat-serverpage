@@ -1,0 +1,15 @@
+{
+  // Cloudflare Workers 部署配置（Workers 静态资源 + 一个 Worker 脚本）
+  // name 必须和 Cloudflare 面板里的 Worker 名字一致，否则构建会失败
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "kukechat-serverpage",
+  "main": "./worker.js",
+  "compatibility_date": "2026-11-29",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS"
+  }
+}
