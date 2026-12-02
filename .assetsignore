@@ -1,0 +1,9 @@
+# 这些文件只给构建/运行用，不该作为静态资源对外暴露
+worker.js
+_worker.js
+wrangler.jsonc
+.gitignore
+.assetsignore
+# 别把版本库元数据当资源传上去（构建日志里读到 73 个文件，多半是 .git 里的）
+.git/
+node_modules/
