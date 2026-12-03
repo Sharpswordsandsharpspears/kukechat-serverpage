@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T13:31:20.424Z",
+  "generatedAt": "2026-12-03T13:50:40.021Z",
   "server": {
     "online": true,
     "version": "26.2",
@@ -7,7 +7,7 @@
     "playersOnline": 0,
     "playersMax": 20,
     "playerNames": [],
-    "latency": 4
+    "latency": 5
   },
   "ranking": [],
   "totalPlayers": 0
