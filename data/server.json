@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-03T14:16:15.093Z",
+  "generatedAt": "2026-12-04T09:17:44.634Z",
   "server": {
-    "online": true,
-    "version": "26.2",
-    "motd": "wemmbu的服务器",
+    "online": false,
+    "version": "",
+    "motd": "",
     "playersOnline": 0,
-    "playersMax": 20,
+    "playersMax": 0,
     "playerNames": [],
-    "latency": 3
+    "latency": 0
   },
   "ranking": [],
   "totalPlayers": 0
